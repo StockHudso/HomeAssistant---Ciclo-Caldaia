@@ -1,0 +1,46 @@
+alias: "Caldaia automatica "
+description: ""
+triggers:
+  - entity_id:
+      - sensor.esp32_s3box_3_s3_temperature
+    above: 21.5
+    for:
+      hours: 0
+      minutes: 1
+      seconds: 0
+    trigger: numeric_state
+  - entity_id:
+      - sensor.esp32_s3box_3_s3_temperature
+    trigger: numeric_state
+    below: 21
+    for:
+      hours: 0
+      minutes: 1
+      seconds: 0
+conditions: []
+actions:
+  - choose:
+      - conditions:
+          - condition: numeric_state
+            entity_id: sensor.esp32_s3box_3_s3_temperature
+            above: 21.5
+        sequence:
+          - type: turn_off
+            device_id: 78186d6b2f00fdd72f44835ec3ab6b1e
+            entity_id: 57c865b349af6e3253c97b807edb9610
+            domain: switch
+      - conditions:
+          - condition: numeric_state
+            entity_id: sensor.esp32_s3box_3_s3_temperature
+            below: 21
+          - condition: device
+            device_id: 6bc13e658f107a30517d2317b0760d66
+            domain: device_tracker
+            entity_id: bcf54fcd4ecfc46cd4b49ee3cf0348b6
+            type: is_home
+        sequence:
+          - type: turn_on
+            device_id: 78186d6b2f00fdd72f44835ec3ab6b1e
+            entity_id: 57c865b349af6e3253c97b807edb9610
+            domain: switch
+mode: single
