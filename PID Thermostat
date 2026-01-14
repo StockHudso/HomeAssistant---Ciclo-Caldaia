@@ -1,0 +1,22 @@
+climate:
+  - platform: smart_thermostat
+    name: Smart Thermostat Single ON/OFF Heater Example
+    unique_id: smart_thermostat_single_on_off_heat_example
+    heater: switch.caldaia_relay_2_boiler
+    target_sensor: sensor.study_room_cnlvchfaaai_current_temperature
+    outdoor_sensor: sensor.caldaia_outside_temperature_approx
+    min_temp: 7
+    max_temp: 28
+    ac_mode: False
+    target_temp: 20.5
+    keep_alive:
+      seconds: 60
+    away_temp: 17.5
+    sleep_temp: 18.5 
+    comfort_temp: 20.5
+    home_temp: 19.5
+    eco_temp: 18.5
+    kp: 22
+    ki: 0.004
+    kd: 0.02
+    pwm: 00:15:00
